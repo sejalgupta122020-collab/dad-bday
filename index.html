@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Papa!</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Handlee&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BIRTHDAY INTRODUCTION -->
+    <section class="intro-screen" id="introScreen">
+        <div class="ornament ornament-top">✧ ❖ ✧</div>
+
+        <div id="introGreeting">
+            <p class="top-note">A LITTLE SURPRISE, MADE WITH LOVE</p>
+            <h1 class="intro-title">Hey, Papa!</h1>
+            <p class="intro-subtitle">A collection of memories awaits you...</p>
+        </div>
+
+        <button class="gift-button" id="giftButton"
+                onclick="startBirthdaySurprise()"
+                aria-label="Open your birthday gift">
+            🎁
+            <span class="gift-hint">OPEN YOUR SURPRISE</span>
+        </button>
+
+        <div class="surprise-content" id="surpriseContent">
+            <p class="gold-eyebrow">A DAY TO CELEBRATE YOU</p>
+            <h1>Happy Birthday, Papa!</h1>
+            <div class="birthday-decoration">✧ ❖ ✧</div>
+            <p class="dad-message">
+                Wishing you endless happiness, laughter
+                and beautiful memories. Every little moment
+                with you is a story worth keeping.
+                We love you!
+            </p>
+            <button class="continue-button" onclick="startMemoryFilm()">
+                Begin Our Memory Film <span>✦</span>
+            </button>
+        </div>
+
+        <div class="intro-bottom-ornament">❖ ✧ ❖</div>
+        <div id="confettiContainer"></div>
+    </section>
+
+
+    <!-- MEMORY FILM -->
+    <section class="film-screen" id="filmScreen">
+        <div class="film-topline">
+            <span>OUR FAMILY CHRONICLES</span>
+            <span class="film-counter" id="filmCounter">01 / 37</span>
+        </div>
+
+        <div class="film-heading">
+            <p class="gold-eyebrow">A JOURNEY THROUGH THE YEARS</p>
+            <h2>Moments We Treasure</h2>
+        </div>
+
+        <div class="film-stage" id="filmStage"></div>
+
+        <p class="film-caption" id="filmCaption"></p>
+
+        <div class="film-controls">
+            <button id="previousFilmButton" onclick="previousFilmStep()">
+                ← Previous
+            </button>
+
+            <button id="filmPauseButton" onclick="toggleFilmPause()">
+                Ⅱ Pause
+            </button>
+
+            <button id="nextFilmButton" onclick="nextFilmStep()">
+                Next →
+            </button>
+
+            <button id="musicButton" onclick="toggleMusic()">
+                ♫ Music: Off
+            </button>
+        </div>
+
+        <div class="music-volume">
+            <label for="musicVolume">MUSIC VOLUME</label>
+            <input
+                type="range"
+                id="musicVolume"
+                min="0"
+                max="1"
+                step="0.05"
+                value="0.5"
+                oninput="changeMusicVolume(this.value)"
+            >
+        </div>
+
+        <div class="film-progress">
+            <div id="filmProgressBar"></div>
+        </div>
+
+        <audio id="backgroundMusic" loop preload="none">
+            <source src="music.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+
+    <!-- FILM ENDING -->
+    <section class="ending-screen" id="endingScreen">
+        <div class="ending-ornament">✧ ❖ ✧</div>
+        <p class="gold-eyebrow">AND THE MEMORIES CONTINUE...</p>
+        <h2>To many more beautiful years, Papa.</h2>
+        <p class="ending-message">
+            These photographs hold only a few of our favourite moments.
+            The best part is that there are always more memories to make.
+        </p>
+
+        <div class="ending-buttons">
+            <button class="royal-button secondary-button" onclick="replayFilm()">
+                ↻ Replay the Film
+            </button>
+            <button class="royal-button" onclick="enterGallery()">
+                Explore the Album ✦
+            </button>
+        </div>
+
+        <div class="ending-ornament">❖ ✧ ❖</div>
+    </section>
+
+
+    <!-- MEMORY GALLERY -->
+    <main class="birthday-page" id="birthdayPage">
+        <header class="gallery-header">
+            <p class="top-note">A LITTLE BOX OF MEMORIES</p>
+            <h1>To Our Rockstar PAPA </h1>
+            <div class="header-divider">✧ ❖ ✧</div>
+        </header>
+
+        <section class="memory-area" id="memoryArea"></section>
+
+        <div class="gallery-controls">
+            <button id="nextButton" onclick="nextMemories()">
+                Turn the Page →
+            </button>
+            <button class="replay-small" onclick="replayFilm()">
+                Replay Memory Film
+            </button>
+        </div>
+
+        <p class="footer-note">Made with love, just for you ♡</p>
+    </main>
+
+
+    <!-- ENLARGED PHOTO VIEWER -->
+    <div class="photo-overlay" id="photoOverlay">
+        <button class="close-button" onclick="closePhoto()"
+                aria-label="Close photo">✕</button>
+
+        <button class="photo-nav previous-photo" onclick="changePhoto(-1)"
+                aria-label="Previous photograph">‹</button>
+
+        <div class="polaroid">
+            <img id="largePhoto" src="" alt="Our family memory">
+            <p id="photoCaption"></p>
+            <span class="photo-number" id="photoNumber"></span>
+        </div>
+
+        <button class="photo-nav next-photo" onclick="changePhoto(1)"
+                aria-label="Next photograph">›</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
